@@ -1,67 +1,92 @@
-<!--
-title: 'AWS Simple HTTP Endpoint example in NodeJS'
-description: 'This template demonstrates how to make a simple HTTP API with Node.js running on AWS Lambda and API Gateway using the Serverless Framework.'
-layout: Doc
-framework: v4
-platform: AWS
-language: nodeJS
-authorLink: 'https://github.com/serverless'
-authorName: 'Serverless, Inc.'
-authorAvatar: 'https://avatars1.githubusercontent.com/u/13742415?s=200&v=4'
--->
+# AWS API HTTP Example
 
-# Serverless Framework Node HTTP API on AWS
+A minimal Serverless Framework HTTP API deployed on AWS Lambda and API
+Gateway. The service exposes a public `GET /` endpoint that returns a JSON
+health-style response.
 
-This template demonstrates how to make a simple HTTP API with Node.js running on AWS Lambda and API Gateway using the Serverless Framework.
+## Technology
 
-This template does not include any kind of persistence (database). For more advanced examples, check out the [serverless/examples repository](https://github.com/serverless/examples/) which includes Typescript, Mongo, DynamoDB and other examples.
+- Serverless Framework v4
+- AWS Lambda
+- Amazon API Gateway HTTP API
+- Node.js 24
+- ARM64 architecture
 
-## Usage
+## Project structure
 
-### Deployment
-
-In order to deploy the example, you need to run the following command:
-
+```text
+aws-api-http/
+├── handler.js       # Lambda function implementation
+├── serverless.yml   # AWS service and HTTP endpoint configuration
+└── README.md
 ```
+
+## Prerequisites
+
+- A supported Node.js installation
+- Serverless Framework v4
+- An AWS account
+- AWS credentials with permission to create Lambda and API Gateway resources
+
+Install the Serverless CLI:
+
+```bash
+npm install --global serverless
+```
+
+Configure AWS credentials using one of the methods supported by the AWS CLI
+or Serverless Framework:
+
+```bash
+aws configure
+```
+
+## Deployment
+
+Run the deployment from this directory:
+
+```bash
 serverless deploy
 ```
 
-After running deploy, you should see output similar to:
+The AWS region, stage, and account used by the deployment depend on your AWS
+profile and Serverless configuration. Copy the generated `GET` endpoint from
+the CLI output after deployment.
 
-```
-Deploying "serverless-http-api" to stage "dev" (us-east-1)
+## Invoke the API
 
-✔ Service deployed to stack serverless-http-api-dev (91s)
+Replace the URL below with the endpoint printed by `serverless deploy`:
 
-endpoint: GET - https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/
-functions:
-  hello: serverless-http-api-dev-hello (1.6 kB)
-```
-
-_Note_: In current form, after deployment, your API is public and can be invoked by anyone. For production deployments, you might want to configure an authorizer. For details on how to do that, refer to [HTTP API (API Gateway V2) event docs](https://www.serverless.com/framework/docs/providers/aws/events/http-api).
-
-### Invocation
-
-After successful deployment, you can call the created application via HTTP:
-
-```
-curl https://xxxxxxx.execute-api.us-east-1.amazonaws.com/
+```bash
+curl https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/
 ```
 
-Which should result in response similar to:
+Expected response:
 
 ```json
-{ "message": "Go Serverless v4! Your function executed successfully!" }
+{
+  "message": "Go Serverless v4! Your function executed successfully!"
+}
 ```
 
-### Local development
+The endpoint is public by default because no authentication or authorizer is
+configured in `serverless.yml`.
 
-The easiest way to develop and test your function is to use the `dev` command:
+## Local development
+
+Serverless Dev Mode connects local code to the deployed function:
 
 ```bash
 serverless dev
 ```
 
-Dev Mode attaches your deployed function to your machine: call its endpoint as before, and your local code runs, with your function's deployed configuration and permissions. Edit the code and the next request runs the new version, with nothing to redeploy.
+Press `Ctrl+C` when finished. Run `serverless deploy` again to publish local
+code changes permanently.
 
-Press Ctrl+C to end the session; your function runs the deployed code again. Deploy with `serverless deploy` when you want your changes to stay. Learn more in the [Dev Mode guide](https://www.serverless.com/framework/docs/providers/aws/guide/dev-mode).
+## Remove the deployment
+
+Delete the AWS resources created for this service:
+
+```bash
+serverless remove
+```
